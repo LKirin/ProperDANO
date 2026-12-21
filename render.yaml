@@ -1,12 +1,11 @@
 services:
   - type: web
-    name: proper-dano
+    name: zordviz-dano
     runtime: python
     plan: free
     buildCommand: pip install --no-cache-dir -r requirements-render.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
-    region: frankfurt
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.8"
